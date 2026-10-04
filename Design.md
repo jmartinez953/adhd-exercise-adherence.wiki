@@ -38,6 +38,61 @@ instrument, not the users. Phase one codes published trials. Phase two
 measures whether the prototype delivers what it claims. Neither needs a
 participant.
 
+## The artifact: what gets built
+
+A scheduler for adults with ADHD. Four capabilities, each traceable to a
+practice the trials supplied with human staff.
+
+### Capabilities
+
+1. Daily tasks with alerts and reminders.
+2. Weekly and monthly goals, decomposed into daily actions. A goal that
+   exists only as "exercise more this month" is not actionable; the system
+   breaks it into tasks that appear on specific days.
+3. Completion logging - whether a task was done, not whether it was
+   scheduled. Those are different, and the difference is the measurement.
+4. Follow-up on a missed task: re-prompt, reschedule, or explicit dismissal.
+   A missed task must not silently vanish, because silent disappearance is
+   the failure mode the trials describe.
+
+### Mapping to trial practice
+
+| Capability | Trial practice replaced |
+|---|---|
+| Scheduling | Physiotherapist-led appointments, 2 x 50 min per week |
+| Alerts and reminders | Automated email plus "a reminder text message to their smartphone" |
+| Catch-up prompts | Make-up rules: a missed session could be taken another day that week, or at home with self-monitored reporting |
+| Completion logging | Attendance tracked against a 50% minimum participation floor |
+| Goal decomposition | Occupational-therapist-led training in "time management skills, planning and organization", six 60-minute sessions |
+
+All five from the START protocol (Arvidsson Lindvall et al., 2023). The last
+row is the arm that was registered and never delivered as a randomised arm.
+
+### Why these four and nothing else
+
+Svedell et al. (2023) found attrition concentrated entirely at initiation:
+33% dropped out before attending a single session, none after starting. That
+locates the failure at planning and initiation, not at motivation and not at
+the activity. Every capability above targets that point. Anything that does
+not target it stays out until the review says otherwise.
+
+### Deliberately absent
+
+- No gamification, streaks or points. Exergaming was the only category in
+  Zhu et al.'s network that failed to beat control.
+- No cognitive exercises, puzzles or training tasks. See [[Appendix]].
+- No claim of symptom or attention improvement. The outcome is task
+  completion.
+- No social or sharing features. Nothing in the reviewed trials supports
+  them, and each one adds privacy exposure for a clinical population.
+
+### Open
+
+- Platform and stack. The review decides which capabilities matter before
+  the technology does.
+- Whether device-verified dose (START used Polar H10 chest straps paired to
+  participants' own phones) is in scope, or excluded as hardware-dependent.
+
 ## Planned architecture
 
     harvest.py    query PubMed E-utilities, save raw XML
