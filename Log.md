@@ -7,6 +7,45 @@ logged at the time; recording that gap rather than back-filling it.
 
 ---
 
+## Week 6 — 2026-10-04
+
+Read Yang et al. (2025) in full. It was the one unread paper that could have
+reopened the original direction, and it did not: the -1.77 chronic effect
+pools three studies and 105 participants, one null (yoga, SMD 0.01) and one
+non-significant (Tai Chi, CI -6.25 to +1.8). The authors report an
+asymmetric funnel plot and run no correction. No real conflict with Xu et
+al.; both looked at the same three studies and only one pooled them.
+
+**Decided the artifact.** A scheduler for adults with ADHD: daily tasks with
+alerts and reminders, weekly and monthly goals broken into daily actions,
+completion logging, and follow-up when a task is missed rather than letting
+it vanish. Every capability maps to something the trials paid human staff to
+provide - see [[Design]]. Recorded in README (#5) and on the Design page so
+the repository and the presentation say the same thing.
+
+Built a 14-slide progress deck for the week 6 update. Structured as an
+argument rather than a status list: the original premise, the three findings
+that killed it, what the trials do agree on, the abandoned START arm, the
+new question, what is deliberately not claimed, current state, and three
+named risks.
+
+**Did the two spot-checks owed since 2026-09-22** (#6). Zhu SUCRA 98.0% and
+SMD 1.96 (95% CI 1.15-2.77) confirmed against the source. Mehren 9.8-minute
+flanker timing confirmed. The Mehren check found a real precision problem:
+the 33.2-minute T2 measurement was fMRI brain activation from a passive
+checkerboard task, not a cognitive measure, so "the effect is gone by 33
+minutes" is not supported. The deck said "the 33-minute probe was negative"
+and was corrected to "imaging probe".
+
+The evidence table turned out to already state that distinction, so it was
+left unchanged and the issue was narrowed with a comment explaining why -
+rather than making a cosmetic edit so the commit would match the issue text.
+
+First time the review process caught a substantive error rather than a
+cosmetic one.
+
+---
+
 ## Week 6 — 2026-10-02 and 2026-10-03
 
 Read the two outstanding reviews. Xu, Zhao and Hu (2026) is paywalled;
