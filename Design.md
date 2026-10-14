@@ -125,6 +125,12 @@ first session), and whether adherence was reported at all.
 
 - Which databases beyond PubMed.
 - Whether to include non-exercise behavioral interventions in ADHD, which
-  widens the sample but weakens comparability.
+  widens the sample but weakens comparability. **Answered 2026-10-07: yes.**
+  Scope is defined by the role of the support, not the activity: any
+  assistant-type support (scheduling, prompting, checking in, teaching
+  planning skills), from a human or from software alone, including exercise.
+  Software-only trials are labelled so human and software support can be
+  compared. Criteria and query:
+  [notes/inclusion-criteria.md](https://github.com/jmartinez953/adhd-exercise-adherence/blob/main/notes/inclusion-criteria.md) (#9).
 - What the prototype is built in. The review determines which components it
   needs before the stack matters.
