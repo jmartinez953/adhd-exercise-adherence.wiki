@@ -7,6 +7,43 @@ logged at the time; recording that gap rather than back-filling it.
 
 ---
 
+## Weeks 7 and 8 — 2026-10-07 to 2026-10-16
+
+**Wrote the inclusion criteria before any search (#9).** Scope is set by the
+role of the support, not the activity: adults with a formal ADHD diagnosis
+receiving assistant-type support from a human or from software alone,
+reporting attendance, dropout or task completion. Software-only trials were
+added because the project's question is whether software can stand in for the
+human. The PubMed query was built block by block (61,246 → 18,906 → 990 → 359
+on 2026-10-12) and committed with its date.
+
+**Topic approved 2026-10-12.** At the professor's suggestion, added a
+Prototype design milestone (due 2026-10-23) to choose the scheduler's platform
+before building (#10). The prototype goes online only to show it at the final
+presentation; no one else's usage is collected.
+
+**Built the pipeline.** harvest.py (#11) fetched 360 records on 2026-10-16
+UTC, matching the PubMed website the same evening. parse.py (#13) turned them
+into a CSV of 360 candidates: 56 are labelled reviews, and 172 have a free
+full text. The XML parser is tested against billion-laughs and
+external-entity attacks.
+
+**Review caught a real bug the tests missed.** The first parse.py took the
+first element with a matching name anywhere in a record. In real PubMed data
+that returns the indexing date instead of the publication year, and a cited
+reference's DOI instead of the paper's own. The hand-made test files were too
+tidy to show it. Confirmed in the raw data, reproduced with a realistic test,
+and fixed before any commit. Passing tests only prove what the tests contain.
+
+**What went wrong.** Issue #8 (pointing Claude Code at AGENTS.md) rested on a
+misunderstanding of which tools are in use, and was closed as not planned. A
+known flaw in harvest.py's email handling is deferred to #12.
+
+Milestone 2 closed 2026-10-16, on time. Tagged `run-2026-10-16`.
+
+
+---
+
 ## Week 6 — 2026-10-04
 
 Read Yang et al. (2025) in full. It was the one unread paper that could have
