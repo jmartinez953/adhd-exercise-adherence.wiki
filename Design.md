@@ -89,9 +89,29 @@ not target it stays out until the review says otherwise.
 ### Open
 
 - Platform and stack. The review decides which capabilities matter before
-  the technology does.
+  the technology does. **Answered: see [Platform](#platform).**
 - Whether device-verified dose (START used Polar H10 chest straps paired to
   participants' own phones) is in scope, or excluded as hardware-dependent.
+
+## Platform
+
+**Decided in [#10](https://github.com/jmartinez953/adhd-exercise-adherence/issues/10):
+a phone app built with Expo (React Native), demonstrated on my own iPhone.
+Approved by the professor.**
+
+Reminders are the core of the artifact, and they must reach the person
+without the app being open. A sandbox test showed that a reminder scheduled
+with `expo-notifications` arrives with the app fully closed, because iOS
+delivers it, not the app. That was one trial; reliability is what
+Milestone 3 measures.
+
+Being online is for showing the project in the final presentation, not for
+testing it with other people or collecting data. See
+[Why no human subjects](#why-no-human-subjects).
+
+Limits: development uses Expo Go, which does not fully support
+`expo-notifications`; the final demonstration depends on one phone; and
+connecting from WSL needs a tunnel and an Expo account.
 
 ## Planned architecture
 
@@ -133,4 +153,4 @@ first session), and whether adherence was reported at all.
   compared. Criteria and query:
   [notes/inclusion-criteria.md](https://github.com/jmartinez953/adhd-exercise-adherence/blob/main/notes/inclusion-criteria.md) (#9).
 - What the prototype is built in. The review determines which components it
-  needs before the stack matters.
+  needs before the stack matters. **Answered: see [Platform](#platform).**
