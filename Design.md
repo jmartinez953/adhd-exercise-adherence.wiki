@@ -117,6 +117,41 @@ Limits: development uses Expo Go, which does not fully support
 `expo-notifications`; the final demonstration depends on one phone; and
 connecting from WSL needs a tunnel and an Expo account.
 
+## Data storage
+
+**Decided in [#16](https://github.com/jmartinez953/adhd-exercise-adherence/issues/16):
+data is stored on the phone in a SQLite database (`expo-sqlite`). No hosting
+and no authentication.**
+
+- **Database:** `expo-sqlite`. Goals break into daily tasks, tasks have
+  reminders, and each reminder gets a completion record. That is linked
+  tables, which SQLite handles with queries. The same queries can count
+  scheduled against delivered reminders for Milestone 3.
+- **Hosting:** none. Nothing leaves the phone.
+- **Authentication:** none. One user, on their own phone, with no server to
+  log in to.
+
+Rejected:
+
+- **A server we run with a database, and a hosted backend service.** Both
+  add hosting, logins and data in transit, which a demonstration on one
+  phone does not need, and each adds privacy exposure for a clinical
+  population.
+- **AsyncStorage.** Key-value storage; the data is relational.
+- **expo-secure-store.** Encrypted, but for small values: the SDK 58 page
+  warns that "Large payloads can be rejected" and against relying on it "as
+  a single source of truth for irreplaceable, critical data".
+
+Limitation: the database is not encrypted by the app. Encryption needs
+SQLCipher, and "SQLCipher is not supported on Expo Go". If SQLCipher is used
+later, it must be tested, because without it "`PRAGMA key` has no effect and
+does not throw an error".
+
+Sources (Expo SDK 58 documentation, opened 2026-11-07):
+[expo-sqlite](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/),
+[AsyncStorage](https://docs.expo.dev/versions/v58.0.0/sdk/async-storage/),
+[expo-secure-store](https://docs.expo.dev/versions/v58.0.0/sdk/securestore/).
+
 ## Planned architecture
 
     harvest.py    query PubMed E-utilities, save raw XML
