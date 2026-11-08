@@ -105,6 +105,10 @@ with `expo-notifications` arrives with the app fully closed, because iOS
 delivers it, not the app. That was one trial; reliability is what
 Milestone 3 measures.
 
+Rejected: a website and an installable web app. The scheduler exists to
+remind the user and keep them on track, so its reminders have to reach them
+reliably; a phone app was chosen for that. The web options were not tested.
+
 Being online is for showing the project in the final presentation, not for
 testing it with other people or collecting data. See
 [Why no human subjects](#why-no-human-subjects).
