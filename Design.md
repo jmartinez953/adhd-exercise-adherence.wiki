@@ -33,10 +33,11 @@ through Cayuse HE at least four weeks before recruiting. Experimental work
 must be complete by 2026-11-13. Not feasible, and collecting human data
 without approval is a research-integrity violation, not a shortcut.
 
-Consequence for the design: the measurable object is the literature and the
-instrument, not the users. Phase one codes published trials. Phase two
-measures whether the prototype delivers what it claims. Neither needs a
-participant.
+Consequence for the design: the measurable object is the instrument, not
+the users. Phase one stopped after collecting 360 candidate papers; they
+were not screened (decided 2026-10-22). The measurement is whether the
+prototype delivers what it claims, starting with whether its reminders
+arrive (Milestone 3). Neither needs a participant.
 
 ## The artifact: what gets built
 
@@ -74,7 +75,7 @@ Svedell et al. (2023) found attrition concentrated entirely at initiation:
 33% dropped out before attending a single session, none after starting. That
 locates the failure at planning and initiation, not at motivation and not at
 the activity. Every capability above targets that point. Anything that does
-not target it stays out until the review says otherwise.
+not target it stays out.
 
 ### Deliberately absent
 
@@ -154,6 +155,10 @@ Sources (Expo SDK 58 documentation, opened 2026-11-07):
 
 ## Planned architecture
 
+**Not pursued past `parse.py`.** Screening was dropped on 2026-10-22, so
+`screen.py`, `code.py` and `analyse.py` were not built. The plan is kept
+below as a record.
+
     harvest.py    query PubMed E-utilities, save raw XML
     parse.py      XML to structured records (PMID, title, year, abstract)
     screen.py     apply inclusion criteria, record decisions for PRISMA
@@ -165,6 +170,9 @@ previous. Raw API responses are gitignored: reproducible from harvest.py,
 and they would otherwise bury the repository.
 
 ## The scaffolding rubric
+
+**Not used.** The trials were never screened or coded, so the rubric was
+not applied. The draft is kept below as a record.
 
 Not yet finalised. Candidate dimensions, drawn from what trials describe
 providing:
