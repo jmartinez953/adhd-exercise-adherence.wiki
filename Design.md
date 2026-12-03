@@ -50,9 +50,11 @@ practice the trials supplied with human staff.
 2. Weekly and monthly goals, decomposed into daily actions. A goal that
    exists only as "exercise more this month" is not actionable; the system
    breaks it into tasks that appear on specific days.
+   **Not built yet:** deferred past 2026-11-13 (#17); needs approval.
 3. Completion logging - whether a task was done, not whether it was
    scheduled. Those are different, and the difference is the measurement.
-4. Follow-up on a missed task: re-prompt, reschedule, or explicit dismissal.
+4. Follow-up on a missed task: re-prompt, or reschedule with a reason;
+   dismissal was removed (#17).
    A missed task must not silently vanish, because silent disappearance is
    the failure mode the trials describe.
 
@@ -152,6 +154,35 @@ Sources (Expo SDK 58 documentation, opened 2026-11-07):
 [expo-sqlite](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/),
 [AsyncStorage](https://docs.expo.dev/versions/v58.0.0/sdk/async-storage/),
 [expo-secure-store](https://docs.expo.dev/versions/v58.0.0/sdk/securestore/).
+
+## How the scheduler behaves (as built)
+
+Built in #17 and #24. Decisions made while building:
+
+- **One task at a time.** Today shows only the current task, by design:
+  a full list can discourage or overwhelm the user.
+- **No dismissal.** A task is resolved only as Completed, or Rescheduled
+  with a required reason or progress note.
+- **Rescheduling.** After the end of the last timed task today (its time
+  plus its length), or now if later; if it does not end by bedtime, the
+  next day at wake time.
+- **Sleep window.** The user sets a bedtime; the 8 hours after it are
+  protected. Any time earlier than wake time counts as after midnight
+  (rule B', which replaced rule B).
+- **Order of the day.** Ideal time; otherwise the median of past
+  completion times of tasks with the same name; otherwise after the timed
+  tasks, in entry order.
+- **Task length.** Optional (15 to 120 minutes); "Not sure" assumes 2
+  hours.
+- **Unfinished tasks from earlier days** come back first, oldest first
+  (#24). Rejected: moving them to today automatically (no reason would be
+  recorded) and a separate "missed" list (a second list).
+- **Reminders.** A heads-up 10 minutes before and one at the time, with
+  generic text only, so nothing personal shows on the lock screen.
+- **Profile.** First name and bedtime, on the phone only; both can be
+  viewed and changed in Edit profile.
+
+Known gaps are open issues: #19 to #23.
 
 ## Planned architecture
 
